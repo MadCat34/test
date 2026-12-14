@@ -1,0 +1,50 @@
+{
+    "name": "madcat34/test",
+    "description": "A small PHP library used to try composer publish for real.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.2"
+    },
+    "require-dev": {
+        "madcat34/composer-publish-plugin": "*@dev",
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "MadCat34\\Test\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "MadCat34\\Test\\Tests\\": "tests/"
+        }
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../../composer-publish-plugin",
+            "options": {
+                "symlink": true
+            }
+        }
+    ],
+    "scripts": {
+        "test": "phpunit",
+        "pre-publish-cmd": "@test"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "madcat34/composer-publish-plugin": true
+        }
+    },
+    "extra": {
+        "publish": {
+            "packagist": {
+                "type": "packagist",
+                "repository": "https://github.com/MadCat34/test"
+            }
+        }
+    }
+}
